@@ -1,0 +1,12 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        brackets = {")": "(", "}": "{", "]": "["}
+        stack = []
+
+        for b in s:
+            if b in brackets.values():
+                stack.append(b)
+            elif not stack or stack.pop() != brackets[b]:
+                return False
+
+        return not stack
